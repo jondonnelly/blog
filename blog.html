@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+<meta charset="UTF-8" />
+<title>Blog</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #71797E;
+    color: white;
+    font-family: Inter, sans-serif;
+  }
+h1 {
+  margin-top: 1px;
+}
+  .container {
+    max-width: 750px;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 10px;
+  }
+@media (max-width: 600px) {
+  .container {
+    padding: 10px;
+  }
+}
+.custom-header-left {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  max-width: 500px;
+  background: rgba(105, 105, 105, 0.6);
+  display: flex;
+  align-items: center;
+  padding: 7px 12px;
+  box-sizing: border-box;
+  z-index: 9000;
+  border-bottom-right-radius: 8px;
+  border-bottom: 0.8px solid rgba(30, 30, 30, 0.6);
+  box-shadow: 0 0 1.5px rgba(30, 30, 30, 0.5);
+}
+
+.custom-header-left a {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.custom-navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: auto;
+  max-width: 500px; /* or whatever suits */
+  background: rgba(105, 105, 105, 0.6);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  z-index: 9000;
+  border-bottom-left-radius: 8px; /* soften corner if you want */
+  border-bottom: 0.8px solid rgba(30, 30, 30, 0.6);
+  box-shadow: 0 0 1.5px rgba(30, 30, 30, 0.5);
+}
+
+.custom-navbar a {
+  color: white;
+  text-decoration: none;
+  margin-right: 10px;
+  font-size: 19px;
+}
+
+.custom-navbar a:hover {
+  text-decoration: underline;
+  background: #0060DF;
+}
+.post > div {
+  margin: 0;
+  padding: 0;
+}
+.custom-navbar a.active {
+  outline: 1px solid black;
+  border-radius: 5px;
+}
+
+.post > div p,
+.post > div h1, .post > div h2, .post > div h3,
+.post > div ul, .post > div ol,
+.post > div blockquote {
+  margin-top: 3;
+  margin-bottom: 0px;
+  line-height: 1.4;
+}
+  .post {
+    background: rgba(105,105,105,0.6);
+    border: 0.8px solid rgba(30,30,30,0.6);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    padding: 10px;
+    box-shadow: 0 0 1.5px rgba(30,30,30,0.5);
+  }
+  .post h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+  }
+  .post .meta {
+    font-size: 11px;
+    margin-bottom: 6px;
+    color: #ddd;
+  }
+  .category {
+    background: #0060DF;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-left: 5px;
+  }
+  .post img {
+    width: 100%;
+    margin: 10px 0 0;
+    border-radius: 6px;
+  }
+  .featured {
+    border: 1px solid black;
+    background: rgba(105,105,105,0.6);
+    margin-bottom: 5px;
+  }
+.featured img {
+  width: 100%;
+  height: 350px; /* adjust height as needed */
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 3px;
+}
+  select {
+    margin-bottom: 10px;
+    padding: 4px 8px;
+    font-size: 14px;
+    background: rgba(105,105,105,0.6);
+    color: white;
+    border: 1px solid rgba(30,30,30,0.6);
+    border-radius: 5px;
+  }
+  a {
+    color: #66aaff;
+  }
+  .yt-wrap {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .yt-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(30,30,30,0.6);
+    border-radius: 5px;
+  }
+  .pagination {
+    text-align: center;
+    margin-top: 12px;
+  }
+  .pagination button {
+    background: rgba(105,105,105,0.6);
+    border: 1px solid rgba(30,30,30,0.6);
+    color: white;
+    margin: 0 4px;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .pagination button.active {
+    background: #0060DF;
+    border-color: #004bb5;
+  }
+  .pagination button:hover:not(.active) {
+    background: rgba(0, 96, 223, 0.8);
+  }
+.custom-navbar a.active::after {
+  width: 100%;
+}
+#categoryFilter, label[for="categoryFilter"] {
+  display: none;
+}
+.site-footer {
+  position: relative;
+  margin-top: 25px;
+  background: rgba(60, 60, 60, 0.85);
+  border-top: 0.8px solid rgba(30,30,30,0.6);
+}
+
+.footer-start {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  }
+
+.footer-start img {
+  width: 24px;
+  height: 24px;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.footer-start img:hover {
+  opacity: 1;
+}
+.footer-inner {
+  max-width: 750px;
+  margin: auto;
+  padding: 14px 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #ccc;
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<div class="custom-header-left">
+  <a href="#" id="homeLink">Flappybird</a>
+</div>
+ <div class="custom-navbar">
+  </div>
+  <div class="container">
+    <select id="categoryFilter">
+    </select>
+    <div id="featured-container"></div>
+    <div id="blog-container"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+<script>
+let posts = [];
+let currentPage = 1;
+const postsPerPage = 6;
+let currentFilter = 'all';
+
+const categoryColors = {};
+const colorPalette = [
+  '#0060DF', '#A020F0', '#32CD32', '#FF8C00', '#DC143C',
+  '#2E8B57', '#DAA520', '#4682B4', '#8B008B', '#008B8B'
+];
+let colorIndex = 0;
+
+function getCategoryColor(cat) {
+  if (!categoryColors[cat]) {
+    categoryColors[cat] = colorPalette[colorIndex % colorPalette.length];
+    colorIndex++;
+  }
+  return categoryColors[cat];
+}
+
+function renderFeatured(post) {
+  const fc = document.getElementById("featured-container");
+  fc.innerHTML = '';
+  const box = document.createElement("div");
+  box.className = "post featured";
+  box.innerHTML = `
+    <h2>${post.title}</h2>
+    <div class="meta">${post.date}<span class="category" style="background:${getCategoryColor(post.category)}">${post.category}</span></div>
+    ${post.image && post.image.trim() !== '' ? `<a href="${post.image}" target="_blank" rel="noopener noreferrer"><img src="${post.image}" alt="Featured image"></a>` : ''}
+    <div>${marked.parse(post.content)}</div>
+  `;
+  fc.appendChild(box);
+}
+
+function renderPosts(filter, page = 1) {
+  currentFilter = filter;
+  currentPage = page;
+  const container = document.getElementById("blog-container");
+  container.innerHTML = "";
+
+  const filteredPosts = posts.filter(p => filter === "all" || p.category === filter);
+  const start = (page - 1) * postsPerPage;
+  const end = start + postsPerPage;
+  const pagePosts = filteredPosts.slice(start, end);
+
+  pagePosts.forEach(p => {
+    const post = document.createElement('div');
+    post.className = 'post';
+    post.innerHTML = `
+      <h2>${p.title}</h2>
+      <div class="meta">${p.date}<span class="category" style="background:${getCategoryColor(p.category)}">${p.category}</span></div>
+      ${p.image && p.image.trim() !== '' ? `<a href="${p.image}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" alt="Post image"></a>` : ''}
+      <div>${marked.parse(p.content)}</div>
+	  ${p.image && p.image2.trim() !== '' ? `<a href="${p.image2}" target="_blank" rel="noopener noreferrer"><img src="${p.image2}" alt="Post image2"></a>` : ''}
+    `;
+    container.appendChild(post);
+  });
+
+
+  renderPagination(filteredPosts.length, page);
+}
+
+function renderPagination(totalPosts, page) {
+  const pagination = document.getElementById("pagination");
+  pagination.innerHTML = "";
+  const totalPages = Math.ceil(totalPosts / postsPerPage);
+
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    if (i === page) btn.classList.add("active");
+    btn.addEventListener('click', () => renderPosts(currentFilter, i));
+    pagination.appendChild(btn);
+  }
+}
+
+function setActiveCategory(activeLink) {
+  const links = document.querySelectorAll('.custom-navbar a');
+  links.forEach(a => a.classList.remove('active'));
+  activeLink.classList.add('active');
+}
+
+fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRlIS-Ms140ZVGyOYp_d6eFfLTe5k8d2z-55cSSklFa6MR77iBIreFwxxDri41dnAyShUuo-7J_4vdK/pub?gid=1263941769&single=true&output=csv')
+  .then(response => response.text())
+  .then(csvText => {
+    const data = Papa.parse(csvText, {
+      header: true,
+      skipEmptyLines: true,
+      quoteChar: '"',
+      escapeChar: '"'
+    }).data;
+
+    const allPosts = data.map(post => ({
+      title: post.title,
+      date: post.date,
+      category: post.category ? post.category.trim() : '',
+      image: post.image,
+	  image2: post.image2,
+      content: post.content
+    }));
+
+    if (allPosts.length === 0) return;
+
+    const featuredPost = allPosts[0];
+    posts = allPosts.slice(1).reverse();
+
+    renderFeatured(featuredPost);
+
+    const categories = new Set(allPosts.map(p => p.category).filter(Boolean));
+    const select = document.getElementById('categoryFilter');
+    const allCategories = ['all', ...categories].sort();
+    [...categories].sort().forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      select.appendChild(opt);
+    });
+
+    const navbar = document.querySelector('.custom-navbar');
+    [...categories].sort().forEach(cat => {
+      const link = document.createElement('a');
+      link.textContent = cat;
+      link.href = '#';
+      link.style.background = getCategoryColor(cat);
+      link.style.borderRadius = '4px';
+      link.style.padding = '3px 6px';
+      link.style.marginRight = '6px';
+      link.style.fontSize = '14px';
+      link.style.color = 'white';
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        renderPosts(cat);
+        setActiveCategory(link);
+        select.value = cat;
+      });
+      navbar.appendChild(link);
+    });
+
+    select.addEventListener('change', () => {
+      renderPosts(select.value);
+      document.querySelectorAll('.custom-navbar a').forEach(a => {
+        if (a.textContent === select.value) {
+          setActiveCategory(a);
+        }
+      });
+    });
+
+    renderPosts("all");
+  });
+</script>
+<footer class="site-footer">
+  <a class="footer-start" href="https://windows96.net/" target="_blank" rel="noopener noreferrer">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Windows_logo_-_2021.svg" alt="Windows 96" />
+  </a>
+
+  <div class="footer-inner">
+    <span>Flappy bird</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+</body>
+</html>
